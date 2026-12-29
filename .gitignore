@@ -1,0 +1,20 @@
+# Entorno y archivos temporales de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos de la empresa: nunca se suben (RUT, direcciones, correos, tarifas)
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.parquet
+*.pkl
+
+# Claves
+.env
+.streamlit/secrets.toml
+
+# Copia antigua y ajustes del editor
+respaldo_antes_rediseno/
+.vscode/

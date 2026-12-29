@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#0284C7"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F8FD"
+textColor = "#0F2B46"
+borderColor = "#D4E7F4"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+dataframeHeaderBackgroundColor = "#E8F4FC"
+linkColor = "#0369A1"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[runner]
+fastReruns = true

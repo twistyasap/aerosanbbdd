@@ -1,0 +1,120 @@
+/* ===== Tema blanco + celeste Aerosan ===== */
+:root {
+  color-scheme: light;
+  --celeste: #0284C7;
+  --celeste-medio: #38BDF8;
+  --celeste-claro: #E6F4FB;
+  --celeste-niebla: #F4FAFE;
+  --linea: #D4E7F4;
+  --tinta: #0F2B46;
+  --tinta-suave: #5B7186;
+}
+
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background: #FFFFFF; }
+[data-testid="stMainBlockContainer"] { max-width: 1520px; padding-top: 4.2rem; padding-bottom: 3rem; }
+::selection { background: var(--celeste-claro); color: var(--tinta); }
+
+/* ---- Navbar superior (navegación nativa de Streamlit) ---- */
+[data-testid="stHeader"] {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--linea);
+  box-shadow: 0 2px 10px rgba(2, 132, 199, .06);
+}
+[data-testid="stHeader"] a, [data-testid="stHeader"] button p { font-weight: 600; }
+
+/* ---- Tipografía ---- */
+h1 { font-size: clamp(1.5rem, 2.4vw, 2.1rem) !important; font-weight: 800 !important; letter-spacing: -0.02em; color: var(--tinta); }
+h2, h3 { letter-spacing: -0.01em; color: var(--tinta); }
+[data-testid="stMain"] h3 { font-size: 1.05rem !important; }
+[data-testid="stCaptionContainer"] { color: var(--tinta-suave); }
+
+/* ---- Barra de datos (cargar Excel) ---- */
+.st-key-barra_datos {
+  background: linear-gradient(100deg, #FFFFFF 0%, var(--celeste-niebla) 55%, var(--celeste-claro) 100%);
+  border: 1px solid var(--linea);
+  border-left: 5px solid var(--celeste);
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+.st-key-barra_datos .marca { font-size: 1.15rem; font-weight: 800; color: var(--tinta); line-height: 1.15; }
+.st-key-barra_datos .marca span { display: block; font-size: .8rem; font-weight: 500; color: var(--tinta-suave); }
+
+/* ---- Barra de filtros de cada sección ---- */
+[class*="st-key-barra_filtros"] {
+  background: var(--celeste-niebla);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  padding: 10px 16px 12px;
+}
+[class*="st-key-barra_filtros"] label p { font-weight: 600; color: var(--tinta); }
+
+/* ---- Métricas ---- */
+[data-testid="stMetric"] {
+  background: #FFFFFF;
+  border-top: 3px solid var(--celeste) !important;
+  min-height: 112px;
+}
+[data-testid="stMetricLabel"] p { white-space: normal; color: var(--tinta-suave); font-weight: 600; }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 800; font-size: clamp(1.3rem, 1.8vw, 1.9rem); }
+[data-testid="stMetricValue"] * { white-space: normal; overflow: visible; }
+
+/* ---- Tarjetas de gráficos ---- */
+[class*="st-key-card_"] { background: #FFFFFF; transition: box-shadow .2s, border-color .2s; }
+[class*="st-key-card_"]:hover { box-shadow: 0 6px 22px rgba(2, 132, 199, .10); }
+[class*="st-key-card_"] .titulo-tarjeta { font-weight: 700; font-size: 1rem; color: var(--tinta); margin: 0; }
+[class*="st-key-card_"] .ayuda-tarjeta { font-size: .82rem; color: var(--tinta-suave); margin: 2px 0 0; }
+
+/* Tooltip de los gráficos: tarjeta blanca con esquinas redondeadas y sombra (el borde grueso redondea la caja) */
+.js-plotly-plot .hoverlayer .hovertext { filter: drop-shadow(0 0 .8px #7FB9DA) drop-shadow(0 5px 12px rgba(15, 43, 70, .22)); }
+.js-plotly-plot .hoverlayer .hovertext > path { stroke: #FFFFFF !important; stroke-width: 12px !important; stroke-linejoin: round; }
+
+/* ---- Pestañas ---- */
+[data-testid="stTabs"] [role="tab"] { padding: 8px 14px; border-radius: 10px 10px 0 0; }
+[data-testid="stTabs"] [role="tab"]:hover { background: var(--celeste-claro); }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { font-weight: 700; color: var(--celeste); }
+
+/* ---- Botones ---- */
+.stButton button, .stDownloadButton button, [data-testid="stPopover"] button { font-weight: 600; }
+.stDownloadButton button:hover, .stButton button:hover { border-color: var(--celeste); color: var(--celeste); }
+
+[data-testid="stExpander"] details { border-radius: 12px; }
+[data-testid="stDataFrame"] { border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Guía "Cómo se usa": número de cada paso */
+.paso-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; margin-right: .35rem; border-radius: 50%;
+  background: #0284C7; color: #FFFFFF; font-size: .85rem; font-weight: 700;
+}
+
+/* ---- Marca de agua del creador: fija abajo al centro, discreta ---- */
+.stMainBlockContainer, .block-container { padding-bottom: 4.5rem !important; }
+.stElementContainer:has(.pie-creador), .stElementContainer:has(.fx-contador), .stElementContainer:has(.nav-contacto) {
+  position: absolute !important; width: 0 !important; height: 0 !important; margin: 0 !important; overflow: visible;
+}
+.pie-creador {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 999;
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid #D4E7F4; font-size: 12px; color: #5B7186; white-space: nowrap;
+  opacity: .7; pointer-events: none;
+}
+.pie-creador b { color: #0F2B46; font-weight: 700; }
+.pie-logo {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; font-size: 9px; font-weight: 800;
+}
+
+/* ---- Contacto del creador: íconos pequeños en el navbar principal, arriba a la derecha ---- */
+.nav-contacto {
+  position: fixed; top: 0; right: 4.25rem; height: 3.75rem; z-index: 1000001;
+  display: flex; align-items: center; gap: 14px;
+}
+.nav-contacto a { display: inline-flex; padding: 2px; color: #8597A8; text-decoration: none;
+  transition: color .15s ease, transform .15s ease; }
+.nav-contacto a:hover { color: #0284C7; transform: translateY(-1px); }
+.nav-ico { display: inline-block; width: 15px; height: 15px; background-color: currentColor; }
